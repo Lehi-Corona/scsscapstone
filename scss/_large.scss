@@ -1,0 +1,99 @@
+/* large screens - 64rem and up */
+
+
+/* cap the width and center everything */
+#headerWrapper > header,
+#mainWrapper > main,
+#footerWrapper > footer {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* no hamburger on large, just a normal horizontal nav */
+header {
+    #hamburger {
+        display: none;
+    }
+
+    nav {
+        display: flex !important;
+        position: static;
+        width: auto;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+
+        ul {
+            display: flex;
+            gap: .25rem;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            border: none;
+
+            a {
+                padding: .5rem .75rem;
+                font-size: .95rem;
+                color: $primaryColor;
+
+                &:hover {
+                    color: $secondaryColor;
+                }
+            }
+
+            &.active a {
+                color: $secondaryColor;
+                font-weight: $normalWeight;
+            }
+        }
+    }
+}
+
+
+/* overlay drops to the bottom on large */
+#hero {
+    .videoContainer {
+        video {
+            max-height: 460px;
+        }
+
+        .heroOverlay {
+            bottom: 0;
+            top: auto;
+            left: 0;
+            right: auto;
+            transform: none;
+            width: 55%;
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.88);
+
+            p {
+                font-size: 1.2rem;
+            }
+        }
+    }
+}
+
+
+/* 4 columns for cards */
+#services .cards {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+
+/* all 6 logos in one row */
+#clients .clientLogos {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+
+/* 3 location cards in a row */
+footer .locations {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+}

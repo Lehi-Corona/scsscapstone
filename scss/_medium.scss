@@ -1,0 +1,54 @@
+/* medium screens - 35rem and up */
+
+
+/* nav dropdown is smaller and sticks to the right */
+header {
+    nav {
+        width: 220px;
+        right: 0;
+        left: auto;
+    }
+}
+
+
+/* overlay moves to the left on medium */
+#hero {
+    .videoContainer {
+        video {
+            max-height: 380px;
+        }
+
+        .heroOverlay {
+            right: auto;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            padding: 1rem;
+
+            p {
+                font-size: .9rem;
+            }
+        }
+    }
+}
+
+
+/* 2 columns for cards */
+#services .cards {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+
+/* 3 columns for logos */
+#clients .clientLogos {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* locations go side by side */
+footer .locations {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}

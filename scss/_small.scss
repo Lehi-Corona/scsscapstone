@@ -1,0 +1,349 @@
+/* fixes font size when you rotate on mobile */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/* makes padding/border included in width so things don't overflow */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* header stuff */
+
+#headerWrapper {
+    border-bottom: 1px solid $greyColor;
+    position: relative;
+    z-index: 100;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: .5rem $gutter;
+    position: relative;
+
+    /* logo + company name side by side */
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: $gutter;
+        flex: 1;
+        text-decoration: none;
+
+        img {
+            height: 50px;
+            width: auto;
+        }
+
+        span {
+            font-size: 1.4rem;
+            font-weight: $lightWeight;
+            color: $primaryColor;
+        }
+    }
+
+    /* checkbox is hidden, just used to track open/close */
+    #navToggle {
+        display: none;
+    }
+
+    /* the three little lines */
+    #hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 26px;
+        height: 20px;
+        cursor: pointer;
+        flex-shrink: 0;
+
+        span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: $primaryColor;
+            border-radius: 2px;
+        }
+    }
+
+    /* nav is hidden until you tap the hamburger */
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        border-top: 1px solid $greyColor;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            border-bottom: 1px solid $greyColor;
+
+            a {
+                display: block;
+                padding: 1rem $gutter;
+                text-decoration: none;
+                color: $primaryColor;
+                font-size: 1rem;
+            }
+
+            &.active a {
+                color: $secondaryColor;
+                font-weight: $normalWeight;
+            }
+        }
+    }
+
+    /* show nav when checkbox is checked */
+    #navToggle:checked ~ nav {
+        display: block;
+    }
+
+} // end header
+
+
+/* main */
+
+#mainWrapper {
+    main {
+        padding: 0;
+    }
+}
+
+
+/* hero section */
+
+#hero {
+    h1 {
+        text-align: center;
+        padding: 1.5rem $gutter .25rem;
+        font-size: 2rem;
+        color: $primaryColor;
+        font-weight: $normalWeight;
+        margin: 0;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: $secondaryColor;
+        margin: 0 0 1rem;
+        padding: 0 $gutter;
+        font-size: 1rem;
+    }
+
+    .videoContainer {
+        position: relative;
+        overflow: hidden;
+
+        video {
+            width: 100%;
+            display: block;
+            max-height: 280px;
+            object-fit: cover;
+        }
+
+        /* overlay sits on the right on small screens */
+        .heroOverlay {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36%;
+            background: rgba(255, 255, 255, 0.82);
+            padding: .65rem .75rem;
+
+            p {
+                margin: 0;
+                font-size: .8rem;
+                color: $primaryColor;
+                font-weight: $normalWeight;
+                line-height: 1.4;
+            }
+        }
+    }
+} // end hero
+
+
+/* cards section */
+
+#services {
+    padding: 2rem $gutter 1.5rem;
+
+    h2 {
+        text-align: center;
+        color: $primaryColor;
+        font-weight: $normalWeight;
+        font-size: 1.6rem;
+        margin: 0 0 1.5rem;
+    }
+
+    /* one column on small */
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        background: white;
+
+        h3 {
+            background: $secondaryColor;
+            color: white;
+            margin: 0;
+            padding: .6rem 1rem;
+            font-size: .95rem;
+            font-variant: small-caps;
+            letter-spacing: .04em;
+            text-align: center;
+        }
+
+        img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        ul {
+            list-style: disc;
+            padding: .9rem 1rem .9rem 2rem;
+            margin: 0;
+
+            li {
+                font-size: .9rem;
+                color: #444;
+                line-height: $leading;
+                font-style: italic;
+            }
+        }
+    }
+} // end services
+
+
+/* client logos */
+
+#clients {
+    padding: 2rem $gutter 1.5rem;
+    background: #f8f8f8;
+
+    h2 {
+        text-align: center;
+        color: $primaryColor;
+        font-weight: $normalWeight;
+        font-size: 1.6rem;
+        margin: 0 0 1.5rem;
+    }
+
+    /* 2 columns on small */
+    .clientLogos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        align-items: center;
+        justify-items: center;
+
+        img {
+            width: 100%;
+            max-width: 130px;
+            height: auto;
+            display: block;
+            filter: grayscale(100%);
+            opacity: 0.65;
+            transition: opacity .2s ease, filter .2s ease;
+
+            &:hover {
+                filter: none;
+                opacity: 1;
+            }
+        }
+    }
+} // end clients
+
+
+/* footer */
+
+#footerWrapper {
+    background-color: $primaryColor;
+}
+
+footer {
+    font-size: .9rem;
+    padding: 2rem $gutter 1.5rem;
+    color: $greyColor;
+    text-align: center;
+    line-height: $leading;
+
+    .phone {
+        margin: 0 0 2rem;
+
+        a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: $normalWeight;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .locations {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .location {
+        .locationName {
+            color: white;
+            font-weight: $normalWeight;
+            font-size: 1rem;
+            margin: 0 0 .25rem;
+        }
+
+        address {
+            font-style: normal;
+            color: $greyColor;
+            font-size: .85rem;
+            line-height: 1.7;
+            padding-left: 1rem;
+        }
+    }
+
+    .copyright {
+        margin: 0;
+        font-size: .8rem;
+        color: $greyColor;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 1.25rem;
+    }
+
+    a {
+        color: $greyColor;
+    }
+} // end footer
